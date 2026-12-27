@@ -1,0 +1,63 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<time.h>
+#include<math.h>
+
+char welcome[100] = "Welcome to Rock, Paper and Scissors Game!\n";
+
+
+int game(char u, char c)
+{
+    if (u == c)
+        return -1;
+    if ((u == 'r' && c == 's') ||
+        (u == 's' && c == 'p') ||
+        (u == 'p' && c == 'r'))
+        return 1;
+    return 0;
+}
+
+int main()
+{
+    printf("%s", welcome);
+    char u, c;
+    srand(time(0));
+    int number = rand()%100 ;
+    if (number<33)
+    {
+        c='r';
+    }
+    else if (number>=33 && number<66)
+    {
+        c='p';
+    }
+    else
+    {
+        c ='s';
+    }
+    
+    printf("Enter 'r' for rock, 'p' for paper and 's' for scissors: ");
+    scanf("%c", &u);
+    if (u != 'r' && u != 'p' && u != 's')
+{
+    printf("Invalid choice!\n");
+    return 1;
+}
+    int result = game(u, c);
+    
+    if (result==-1)
+    {
+        printf("Game Draw!\n");
+    }
+    else if (result==1)
+    {
+        printf("You Win!\n");
+    }
+    else
+    {
+        printf("You Lose!\n");
+    }
+    printf("Computer chose: %c\n", c);
+    return 0;
+}
