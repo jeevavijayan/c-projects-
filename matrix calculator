@@ -1,0 +1,169 @@
+#include <stdio.h>
+int a[10][10], b[10][10], res[10][10];
+int r1, c1, r2, c2;
+void display(void) {
+    printf("welcome to matrix calculator\n");
+    printf("select the operation you want to perform\n");
+    printf("1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Transpose\n");
+    printf("5. Determinant\n");
+    printf("6. Inverse\n");
+    printf("7. Exit\n");
+    
+}
+void value1(){
+    printf("enter the number of rows and columns of matrix\n");
+    scanf("%d %d",&r1,&c1);
+    for (int i=0;i<r1;i++){
+        for (int j=0;j<c1;j++){
+            printf("enter the element of matrix[%d][%d]\n",i,j);
+            scanf("%d",&a[i][j]);
+        }
+    }
+}
+void value2(){
+    printf("enter the number of rows and columns of matrix2\n");
+    scanf("%d %d",&r2,&c2);
+    for (int i=0;i<r2;i++){
+        for (int j=0;j<c2;j++){
+            printf("enter the element of matrix2[%d][%d]\n",i,j);
+            scanf("%d",&b[i][j]);
+        }
+    }
+}
+void addition(int a,int b,int matrix1[10][10],int matrix2[10][10]){
+    printf("the sum of the matrices is\n");
+    for (int i=0;i<a;i++){
+        for (int j=0;j<b;j++){
+            printf("%d ",matrix1[i][j]+matrix2[i][j]);
+        }
+        printf("\n");
+    }
+}
+void subtraction(int a,int b,int matrix1[10][10],int matrix2[10][10]){
+    printf("the difference of the matrices is\n");
+    for (int i=0;i<a;i++){
+        for (int j=0;j<b;j++){
+            printf("%d ",matrix1[i][j]-matrix2[i][j]);
+        }
+        printf("\n");
+    }
+}
+void multiplication(int a,int b,int matrix1[10][10],int matrix2[10][10]){
+    printf("the product of the matrices is\n");
+    for (int i=0;i<a;i++){
+        for (int j=0;j<c2;j++){
+            int sum=0;
+            for (int k=0;k<b;k++){
+                sum+=matrix1[i][k]*matrix2[k][j];
+            }
+            printf("%d ",sum);
+        }
+        printf("\n");
+    }
+}
+void transpose(int a,int b,int matrix[10][10]){
+    printf("the transpose of the matrix is\n");
+    for (int j=0;j<b;j++){
+        for (int i=0;i<a;i++){
+            printf("%d ",matrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+void determinant(int a,int b,int matrix[10][10]){
+    int det=0;
+    if (a==2 && b==2){
+        det=matrix[0][0]*matrix[1][1]-matrix[0][1]*matrix[1][0];
+        printf("the determinant of the matrix is %d\n",det);
+    }
+    else{
+        printf("determinant can only be calculated for 2x2 matrices\n");
+    }
+}
+void inverse(int a,int b,int matrix[10][10]){
+    float inv[2][2];
+    if (a==2 && b==2){
+        int det=matrix[0][0]*matrix[1][1]-matrix[0][1]*matrix[1][0];
+        if (det==0){
+            printf("inverse cannot be calculated as determinant is 0\n");
+        }
+        else{
+            inv[0][0]=(float)matrix[1][1]/det;
+            inv[0][1]=(float)-matrix[0][1]/det;
+            inv[1][0]=(float)-matrix[1][0]/det;
+            inv[1][1]=(float)matrix[0][0]/det;
+            printf("the inverse of the matrix is\n");
+            for (int i=0;i<a;i++){
+                for (int j=0;j<b;j++){
+                    printf("%.3f ",inv[i][j]);
+                }
+                printf("\n");
+            }
+        }
+    }
+    else{
+        printf("inverse can only be calculated for 2x2 matrices\n");
+    }
+}
+void exit_message(){
+    printf("thank you for using the matrix calculator\n");
+}
+int main(){
+    int choice;
+    display();
+    scanf("%d",&choice);
+    switch (choice) {
+        case 1:
+            printf("you have selected addition\n");
+            value1();
+            value2();
+            if (r1==r2 && c1==c2)
+                addition(r1,c1,a,b);
+            else
+                printf("matrices must be the same size\n");
+            break;
+        case 2:
+            printf("you have selected subtraction\n");
+            value1();
+            value2();
+            if (r1==r2 && c1==c2)
+                subtraction(r1,c1,a,b);
+            else
+                printf("matrices must be the same size\n");
+            break;
+        case 3:
+            printf("you have selected multiplication\n");
+            value1();
+            value2();
+            if (c1==r2)
+                multiplication(r1,c1,a,b);
+            else
+                printf("columns of first must equal rows of second\n");
+            break;
+        case 4:
+            printf("you have selected transpose\n");
+            value1();
+            transpose(r1,c1,a);
+            break;
+        case 5:
+            printf("you have selected determinant\n");
+            value1();
+            determinant(r1,c1,a);
+            break;
+        case 6:
+            printf("you have selected inverse\n");
+            value1();
+            inverse(r1,c1,a);
+            break;
+        case 7:
+            printf("you have selected exit\n");
+            exit_message();
+            break;
+        default:
+            printf("invalid input\n");
+    }
+    return 0;
+}
